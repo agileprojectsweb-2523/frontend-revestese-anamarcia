@@ -1,0 +1,107 @@
+:root {
+  /* --- CORES PRINCIPAIS (PALETA REVESTE-SE PREMIUM) --- */
+  --brand-pink: #D4AF37;   /* Dourado Principal (Gold Classic) */
+  --brand-pink-dark: #C9A24D; /* Dourado Fechado */
+  --brand-grey: #2A2A2A;   /* Cinza Médio (Bordas) */
+  --neon-yellow: #E6C76A;  /* Dourado Suave (Hover/Detalhes) */
+  --neon-green: #D4AF37;   /* Fallback para Dourado */
+  
+  /* Fontes */
+  --font-display: var(--font-oswald), sans-serif;   /* Fonte Impacto/Bloco */
+  --font-body: var(--font-urbanist), sans-serif;    /* Leitura */
+  --font-script: var(--font-script), cursive;       /* Manuscrita/Caneta */
+}
+
+/* --- TEMA PADRÃO (BASEADO NO DARK PREMIUM) --- */
+:root {
+  --bg-main: #0B0B0B; /* Preto Profundo */
+  --bg-card: #141414; /* Preto Secundário */
+  --bg-texture: none; /* Sem textura para visual limpo */
+  
+  --text-main: #F5F5F5; /* Branco Suave */
+  --text-inverse: #0B0B0B;
+  --text-muted: #BFBFBF; /* Cinza Claro */
+  
+  --shadow-hard: 0px 4px 10px rgba(0, 0, 0, 0.5); /* Sombra suave elegante */
+  --border-color: #2A2A2A; /* Cinza Médio */
+}
+
+/* --- TEMA ESCURO (Mantendo consistência se ativado) --- */
+[data-theme='dark'] {
+  --bg-main: #0B0B0B;
+  --bg-card: #141414;
+  --bg-texture: none;
+  
+  --text-main: #F5F5F5;
+  --text-inverse: #0B0B0B;
+  --text-muted: #BFBFBF;
+  
+  --shadow-hard: 0px 4px 10px rgba(212, 175, 55, 0.15); /* Glow dourado suave */
+  --border-color: #2A2A2A;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--bg-main);
+  background-image: var(--bg-texture);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* --- UTILITÁRIOS: TIPOGRAFIA PREMIUM --- */
+
+/* Container da Pilha de Palavras */
+.teen-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 0.9; /* Menos encavalado para elegância */
+  position: relative;
+  z-index: 20;
+  transform: rotate(0deg); /* Reto para seriedade */
+}
+
+/* 1. TOPO: Bloco Sólido */
+.teen-top {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  color: var(--brand-pink); /* Dourado */
+  text-transform: uppercase;
+  text-shadow: none; /* Sem sombra cartoon */
+  z-index: 3;
+}
+
+/* 2. MEIO: Manuscrito (Mantido mas elegante) */
+.teen-middle {
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--text-main); /* Branco */
+  text-shadow: none;
+  z-index: 4;
+  transform: translateY(-5px);
+  white-space: nowrap;
+}
+
+/* 3. BASE: Gigante e Pesado */
+.teen-bottom {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 12vw, 10rem);
+  color: var(--text-muted); /* Cinza para contraste sutil */
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  z-index: 2;
+  text-shadow: none;
+}

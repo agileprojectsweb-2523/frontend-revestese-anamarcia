@@ -1,0 +1,292 @@
+/* Container Principal (SEMPRE DARK) */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  /* Fundo Escuro com transparência (Vidro Fumê) */
+  background: rgba(10, 10, 10, 0.95); 
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  z-index: 1000;
+  /* Borda Cinza Escura */
+  border-bottom: 1px solid #333; 
+  transition: background 0.3s ease;
+}
+
+/* --- LOGO --- */
+.logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 5px 0;
+  z-index: 20;
+}
+
+.logo a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.logoImg {
+  height: 70px; /* Grande */
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  /* Opcional: Se sua logo for preta, descomente a linha abaixo para inverter para branco no fundo escuro */
+  /* filter: invert(1); */
+}
+
+.logoImg:hover {
+  transform: scale(1.05);
+}
+
+/* NAVEGAÇÃO */
+.nav {
+  display: flex;
+  gap: 30px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.link {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #FFFFFF; /* Texto sempre Branco */
+  text-decoration: none;
+  transition: color 0.3s ease;
+  letter-spacing: 1px;
+}
+
+.link:hover {
+  color: var(--brand-pink); /* Rosa da Marca no Hover */
+  text-shadow: 0 0 10px var(--brand-pink);
+}
+
+/* ACTIONS CONTAINER */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 15px; 
+  z-index: 20;
+}
+
+/* ÍCONES DESKTOP (Estilo Botão Dark) */
+.iconBtn {
+  background: #000; /* Fundo Preto */
+  border: 1px solid #444; /* Borda Cinza Escura */
+  color: #FFFFFF; /* Ícone Branco */
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none; 
+}
+
+.iconBtn:hover {
+  background: var(--brand-pink);
+  color: #fff;
+  border-color: var(--brand-pink);
+  box-shadow: 0 0 10px var(--brand-pink);
+  transform: translateY(-2px);
+}
+
+/* CARRINHO */
+.cartBtn {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #FFFFFF; /* Texto Branco */
+  cursor: pointer;
+  padding: 5px 10px;
+  transition: all 0.3s ease;
+  margin-left: 10px; 
+  border-left: 1px solid #444; /* Divisória Escura */
+  padding-left: 20px;
+}
+
+.cartIcon {
+  transition: transform 0.3s ease;
+}
+
+.cartCount {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  position: relative;
+  top: 1px;
+}
+
+.cartBtn:hover .cartIcon {
+  color: var(--brand-pink);
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.cartBtn:hover .cartCount {
+  color: var(--brand-pink);
+}
+
+/* HAMBURGUER (Mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 20;
+}
+
+.bar {
+  width: 28px;
+  height: 3px;
+  background-color: #FFFFFF; /* Barras Brancas */
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+/* MENU MOBILE FULLSCREEN (Sempre Dark) */
+.mobileMenu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: #0a0a0a; /* Fundo Preto Profundo */
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  border-right: 1px solid #333;
+}
+
+.mobileHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 20px;
+}
+
+.mobileLogoImg {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+.closeMenuBtn {
+  background: #000;
+  border: 1px solid #444;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.mobileActionsRow {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+  justify-content: center;
+}
+
+.mobileIconBtn {
+  background: #000;
+  border: 1px solid #444;
+  padding: 10px 15px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.mobileIconBtn:active {
+  background: var(--brand-pink);
+  border-color: var(--brand-pink);
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.mobileLink {
+  font-family: var(--font-display);
+  font-size: 3rem; 
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #FFFFFF;
+  line-height: 1;
+  -webkit-text-stroke: 1px transparent;
+  transition: all 0.3s;
+}
+
+.mobileLink:hover {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--brand-pink);
+  padding-left: 15px;
+}
+
+.mobileFooter {
+  margin-top: auto;
+  color: #888;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* RESPONSIVO */
+@media (max-width: 1024px) {
+  .nav { display: none; }
+  .hamburger { display: flex; }
+  
+  .header { 
+    justify-content: space-between; 
+    height: 80px;
+    padding: 0 20px;
+  }
+
+  /* CENTRALIZA LOGO ABSOLUTO NO MOBILE */
+  .logo { 
+    position: absolute; 
+    left: 50%; 
+    transform: translateX(-50%); 
+  }
+  
+  .logoImg {
+    height: 50px;
+  }
+  
+  .iconBtn { display: none; }
+  
+  .cartBtn { 
+    border-left: none; 
+    padding-left: 0; 
+    margin-left: 0; 
+  }
+}
